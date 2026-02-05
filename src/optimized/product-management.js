@@ -1,21 +1,11 @@
-import { renderProducts, updateProducts } from './rendering.js';
-import { products as prods } from './products.js';
-
-let products = prods;
+import { updateProducts } from './rendering.js';
+import { products } from './products.js';
 
 export function deleteProduct(prodId) {
-  const updatedProducts = [];
-  let deletedProduct;
-
-  for (const prod of products) {
-    if (prod.id !== prodId) {
-      updatedProducts.push(prod);
-    } else {
-      deletedProduct = prod;
-    }
-  }
-  products = updatedProducts;
-  updateProducts(deleteProduct, prodId, deleteProduct, false);
+  const deleteProductIndex = products.findIndex((prod) => prod.id === prodId);
+  const deletedProduct = products[deleteProductIndex];
+  products.splice(deleteProductIndex, 1);
+  updateProducts(deletedProduct, prodId, deleteProduct, false);
 }
 
 export function addProduct(event) {
