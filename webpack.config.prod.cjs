@@ -4,7 +4,8 @@ const CleanPlugin = require('clean-webpack-plugin');
 module.exports = {
   mode: 'production',
   entry: {
-    shop: './src/non-optimized/shop.js',
+    // shop: './src/non-optimized/shop.js',
+    shop: './src/optimized/shop.js',
   },
 
   target: 'browserslist',
