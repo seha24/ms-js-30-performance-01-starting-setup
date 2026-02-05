@@ -1,17 +1,21 @@
-import { renderProducts } from './rendering.js';
+import { renderProducts, updateProducts } from './rendering.js';
 import { products as prods } from './products.js';
 
 let products = prods;
 
 export function deleteProduct(prodId) {
   const updatedProducts = [];
+  let deletedProduct;
+
   for (const prod of products) {
     if (prod.id !== prodId) {
       updatedProducts.push(prod);
+    } else {
+      deletedProduct = prod;
     }
   }
   products = updatedProducts;
-  renderProducts(products, deleteProduct);
+  updateProducts(deleteProduct, prodId, deleteProduct, false);
 }
 
 export function addProduct(event) {
