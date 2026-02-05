@@ -1,9 +1,11 @@
 import { products } from './products.js';
 import { renderProducts } from './rendering.js';
 
-function addProduct() {
+function addProduct(event) {
+  event.preventDefault();
+
   import('./product-management.js').then((mod) => {
-    mod.addProduct();
+    mod.addProduct(event);
   });
 }
 
