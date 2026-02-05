@@ -1,6 +1,9 @@
 import { updateProducts } from './rendering.js';
 import { products } from './products.js';
 
+const titleEl = document.getElementById('title');
+const priceEl = document.getElementById('price');
+
 export function deleteProduct(prodId) {
   const deleteProductIndex = products.findIndex((prod) => prod.id === prodId);
   const deletedProduct = products[deleteProductIndex];
@@ -10,8 +13,6 @@ export function deleteProduct(prodId) {
 
 export function addProduct(event) {
   // event.preventDefault();
-  const titleEl = document.querySelector('#new-product #title');
-  const priceEl = document.querySelector('#new-product #price');
 
   const title = titleEl.value;
   const price = priceEl.value;
